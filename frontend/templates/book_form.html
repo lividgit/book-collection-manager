@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+    <a href="{{ url_for('index') }}" class="back-link">← Back to books</a>
+    <h1>{{ heading }}</h1>
+    <form method="post" class="book-form">
+        <label>Title *
+            <input name="title" required maxlength="300" value="{{ book.title if book else '' }}">
+        </label>
+        <label>Author
+            <input name="author" value="{{ book.author if book and book.author else '' }}">
+        </label>
+        <label>Publication year
+            <input name="publication_year" type="number" value="{{ book.publication_year if book and book.publication_year else '' }}">
+        </label>
+        <label>ISBN
+            <input name="isbn" value="{{ book.isbn if book and book.isbn else '' }}">
+        </label>
+        <label>Genre
+            <input name="genre" value="{{ book.genre if book and book.genre else '' }}">
+        </label>
+        <label>Rating (0–5)
+            <input name="rating" type="number" min="0" max="5" step="0.01" value="{{ book.rating if book and book.rating is not none else '' }}">
+        </label>
+        <label>Language
+            <input name="language" value="{{ book.language if book and book.language else '' }}">
+        </label>
+        <label>Cover image URL
+            <input name="image_url" type="url" value="{{ book.image_url if book and book.image_url else '' }}">
+        </label>
+        <button class="button" type="submit">Save book</button>
+    </form>
+{% endblock %}

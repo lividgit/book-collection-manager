@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My Books{% endblock %}
+{% block content %}
+    <div class="page-heading">
+        <div>
+            <h1>My Books</h1>
+            <p class="muted">{{ books|length }} books found</p>
+        </div>
+    </div>
+
+    <section class="search-tools">
+        <form method="get" action="{{ url_for('index') }}" class="search-form">
+            <input type="text" name="search" placeholder="Search by title or author..." value="{{ search }}">
+            <button class="button" type="submit">Search</button>
+            {% if search %}
+                <a class="clear-link" href="{{ url_for('index') }}">Clear</a>
+            {% endif %}
+        </form>
+
+        <form method="post" action="{{ url_for('lookup_book') }}" class="lookup-form">
+            <input type="number" name="book_id" min="1" placeholder="Enter book ID" required>
+            <button class="button secondary" type="submit">Find by ID</button>
+        </form>
+    </section>
+
+    {% if books %}
+        <div class="book-grid">
+            {% for book in books %}
+                <article class="book-card">
+                    {% if book.image_url %}
+                        <img src="{{ book.image_url }}" alt="Cover of {{ book.title }}" class="cover">
+                    {% else %}
+                        <div class="cover no-cover">No cover</div>
+                    {% endif %}
+                    <div class="book-info">
+                        <h2><a href="{{ url_for('book_details', book_id=book.id) }}">{{ book.title }}</a></h2>
+                        <p class="muted">{{ book.author or "Unknown author" }}</p>
+                        {% if book.publication_year %}
+                            <p>{{ book.publication_year }}</p>
+                        {% endif %}
+                        {% if book.rating is not none %}
+                            <p>Rating: {{ "%.2f"|format(book.rating) }} / 5</p>
+                        {% endif %}
+                        <p class="book-id">ID: {{ book.id }}</p>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>No books found</h2>
+            <p>Try another title or author, or clear your search.</p>
+        </div>
+    {% endif %}
+{% endblock %}
